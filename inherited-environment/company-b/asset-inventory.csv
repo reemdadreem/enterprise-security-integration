@@ -1,0 +1,6 @@
+asset_id,asset_name,resource_type,environment,criticality,internet_facing
+B001,payroll-web-01,NGINX Web Server,Production,Critical,Yes
+B002,payroll-app-01,Python Application,Production,Critical,No
+B003,payroll-container-01,Docker Container,Production,High,No
+B004,payroll-cluster-01,Kubernetes Cluster,Production,Critical,No
+B005,payroll-db-01,Database,Production,Critical,No

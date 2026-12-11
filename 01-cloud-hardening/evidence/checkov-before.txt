@@ -1,0 +1,585 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.3 
+Update available 3.4.3 -> 3.4.14
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 11, Failed checks: 18, Skipped checks: 0
+
+Check: CKV_AZURE_111: "Ensure that key vault enables soft delete"
+	PASSED for resource: azurerm_key_vault.hr
+	File: /keyvault.tf:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-key-vault-enables-soft-delete
+Check: CKV_AZURE_183: "Ensure that VNET uses local DNS addresses"
+	PASSED for resource: azurerm_virtual_network.hr
+	File: /network.tf:1-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-183
+Check: CKV_AZURE_182: "Ensure that VNET has at least 2 connected DNS Endpoints"
+	PASSED for resource: azurerm_virtual_network.hr
+	File: /network.tf:1-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-182
+Check: CKV_AZURE_77: "Ensure that UDP Services are restricted from the Internet "
+	PASSED for resource: azurerm_network_security_group.hr
+	File: /network.tf:15-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-udp-services-are-restricted-from-the-internet
+Check: CKV_AZURE_160: "Ensure that HTTP (port 80) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.hr
+	File: /network.tf:15-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-azure-http-port-80-access-from-the-internet-is-restricted
+Check: CKV_AZURE_43: "Ensure Storage Accounts adhere to the naming rules"
+	PASSED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-storage-policies/ensure-storage-accounts-adhere-to-the-naming-rules
+Check: CKV_AZURE_244: "Avoid the use of local users for Azure Storage unless necessary"
+	PASSED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-244
+Check: CKV_AZURE_44: "Ensure Storage Account is using the latest version of TLS encryption"
+	PASSED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-storage-policies/bc-azr-storage-2
+Check: CKV_AZURE_36: "Ensure 'Trusted Microsoft Services' is enabled for Storage Account access"
+	PASSED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/enable-trusted-microsoft-services-for-storage-account-access
+Check: CKV_AZURE_3: "Ensure that 'enable_https_traffic_only' is enabled"
+	PASSED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/azr-general-3
+Check: CKV2_AZURE_31: "Ensure VNET subnet is configured with a Network Security Group (NSG)"
+	PASSED for resource: azurerm_subnet.workload
+	File: /network.tf:8-13
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-31
+Check: CKV_AZURE_42: "Ensure the key vault is recoverable"
+	FAILED for resource: azurerm_key_vault.hr
+	File: /keyvault.tf:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-the-key-vault-is-recoverable
+
+		1  | resource "azurerm_key_vault" "hr" {
+		2  |   name                = "kv-peoplecore-hr-001"
+		3  |   location            = azurerm_resource_group.hr.location
+		4  |   resource_group_name = azurerm_resource_group.hr.name
+		5  | 
+		6  |   tenant_id = "00000000-0000-0000-0000-000000000000"
+		7  |   sku_name  = "standard"
+		8  | 
+		9  |   public_network_access_enabled = true
+		10 |   purge_protection_enabled      = false
+		11 |   soft_delete_retention_days    = 7
+		12 |   rbac_authorization_enabled    = false
+		13 | 
+		14 |   network_acls {
+		15 |     default_action = "Allow"
+		16 |     bypass         = "AzureServices"
+		17 |   }
+		18 | 
+		19 |   tags = {
+		20 |     Company     = var.company_name
+		21 |     Environment = var.environment
+		22 |     DataClass   = "Confidential"
+		23 |   }
+		24 | }
+Check: CKV_AZURE_189: "Ensure that Azure Key Vault disables public network access"
+	FAILED for resource: azurerm_key_vault.hr
+	File: /keyvault.tf:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-189
+
+		1  | resource "azurerm_key_vault" "hr" {
+		2  |   name                = "kv-peoplecore-hr-001"
+		3  |   location            = azurerm_resource_group.hr.location
+		4  |   resource_group_name = azurerm_resource_group.hr.name
+		5  | 
+		6  |   tenant_id = "00000000-0000-0000-0000-000000000000"
+		7  |   sku_name  = "standard"
+		8  | 
+		9  |   public_network_access_enabled = true
+		10 |   purge_protection_enabled      = false
+		11 |   soft_delete_retention_days    = 7
+		12 |   rbac_authorization_enabled    = false
+		13 | 
+		14 |   network_acls {
+		15 |     default_action = "Allow"
+		16 |     bypass         = "AzureServices"
+		17 |   }
+		18 | 
+		19 |   tags = {
+		20 |     Company     = var.company_name
+		21 |     Environment = var.environment
+		22 |     DataClass   = "Confidential"
+		23 |   }
+		24 | }
+Check: CKV_AZURE_110: "Ensure that key vault enables purge protection"
+	FAILED for resource: azurerm_key_vault.hr
+	File: /keyvault.tf:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-key-vault-enables-purge-protection
+
+		1  | resource "azurerm_key_vault" "hr" {
+		2  |   name                = "kv-peoplecore-hr-001"
+		3  |   location            = azurerm_resource_group.hr.location
+		4  |   resource_group_name = azurerm_resource_group.hr.name
+		5  | 
+		6  |   tenant_id = "00000000-0000-0000-0000-000000000000"
+		7  |   sku_name  = "standard"
+		8  | 
+		9  |   public_network_access_enabled = true
+		10 |   purge_protection_enabled      = false
+		11 |   soft_delete_retention_days    = 7
+		12 |   rbac_authorization_enabled    = false
+		13 | 
+		14 |   network_acls {
+		15 |     default_action = "Allow"
+		16 |     bypass         = "AzureServices"
+		17 |   }
+		18 | 
+		19 |   tags = {
+		20 |     Company     = var.company_name
+		21 |     Environment = var.environment
+		22 |     DataClass   = "Confidential"
+		23 |   }
+		24 | }
+Check: CKV_AZURE_109: "Ensure that key vault allows firewall rules settings"
+	FAILED for resource: azurerm_key_vault.hr
+	File: /keyvault.tf:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-key-vault-allows-firewall-rules-settings
+
+		1  | resource "azurerm_key_vault" "hr" {
+		2  |   name                = "kv-peoplecore-hr-001"
+		3  |   location            = azurerm_resource_group.hr.location
+		4  |   resource_group_name = azurerm_resource_group.hr.name
+		5  | 
+		6  |   tenant_id = "00000000-0000-0000-0000-000000000000"
+		7  |   sku_name  = "standard"
+		8  | 
+		9  |   public_network_access_enabled = true
+		10 |   purge_protection_enabled      = false
+		11 |   soft_delete_retention_days    = 7
+		12 |   rbac_authorization_enabled    = false
+		13 | 
+		14 |   network_acls {
+		15 |     default_action = "Allow"
+		16 |     bypass         = "AzureServices"
+		17 |   }
+		18 | 
+		19 |   tags = {
+		20 |     Company     = var.company_name
+		21 |     Environment = var.environment
+		22 |     DataClass   = "Confidential"
+		23 |   }
+		24 | }
+Check: CKV_AZURE_10: "Ensure that SSH access is restricted from the internet"
+	FAILED for resource: azurerm_network_security_group.hr
+	File: /network.tf:15-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/bc-azr-networking-3
+
+		15 | resource "azurerm_network_security_group" "hr" {
+		16 |   name                = "nsg-peoplecore-prod"
+		17 |   location            = azurerm_resource_group.hr.location
+		18 |   resource_group_name = azurerm_resource_group.hr.name
+		19 | 
+		20 |   security_rule {
+		21 |     name                       = "Allow-SSH"
+		22 |     priority                   = 100
+		23 |     direction                  = "Inbound"
+		24 |     access                     = "Allow"
+		25 |     protocol                   = "Tcp"
+		26 |     source_port_range          = "*"
+		27 |     destination_port_range     = "22"
+		28 |     source_address_prefix      = "*"
+		29 |     destination_address_prefix = "*"
+		30 |   }
+		31 | 
+		32 |   security_rule {
+		33 |     name                       = "Allow-RDP"
+		34 |     priority                   = 110
+		35 |     direction                  = "Inbound"
+		36 |     access                     = "Allow"
+		37 |     protocol                   = "Tcp"
+		38 |     source_port_range          = "*"
+		39 |     destination_port_range     = "3389"
+		40 |     source_address_prefix      = "*"
+		41 |     destination_address_prefix = "*"
+		42 |   }
+		43 | }
+
+Check: CKV_AZURE_9: "Ensure that RDP access is restricted from the internet"
+	FAILED for resource: azurerm_network_security_group.hr
+	File: /network.tf:15-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/bc-azr-networking-2
+
+		15 | resource "azurerm_network_security_group" "hr" {
+		16 |   name                = "nsg-peoplecore-prod"
+		17 |   location            = azurerm_resource_group.hr.location
+		18 |   resource_group_name = azurerm_resource_group.hr.name
+		19 | 
+		20 |   security_rule {
+		21 |     name                       = "Allow-SSH"
+		22 |     priority                   = 100
+		23 |     direction                  = "Inbound"
+		24 |     access                     = "Allow"
+		25 |     protocol                   = "Tcp"
+		26 |     source_port_range          = "*"
+		27 |     destination_port_range     = "22"
+		28 |     source_address_prefix      = "*"
+		29 |     destination_address_prefix = "*"
+		30 |   }
+		31 | 
+		32 |   security_rule {
+		33 |     name                       = "Allow-RDP"
+		34 |     priority                   = 110
+		35 |     direction                  = "Inbound"
+		36 |     access                     = "Allow"
+		37 |     protocol                   = "Tcp"
+		38 |     source_port_range          = "*"
+		39 |     destination_port_range     = "3389"
+		40 |     source_address_prefix      = "*"
+		41 |     destination_address_prefix = "*"
+		42 |   }
+		43 | }
+
+Check: CKV_AZURE_33: "Ensure Storage logging is enabled for Queue service for read, write and delete requests"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-logging-policies/enable-requests-on-storage-logging-for-queue-service
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+Check: CKV_AZURE_59: "Ensure that Storage accounts disallow public access"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-storage-accounts-disallow-public-access
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+Check: CKV_AZURE_35: "Ensure default network access rule for Storage Accounts is set to deny"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/set-default-network-access-rule-for-storage-accounts-to-deny
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+Check: CKV_AZURE_206: "Ensure that Storage Accounts use replication"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/azr-general-206
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+Check: CKV_AZURE_190: "Ensure that Storage blobs restrict public access"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-190
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+Check: CKV2_AZURE_41: "Ensure storage account is configured with SAS expiration policy"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-41
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+Check: CKV2_AZURE_38: "Ensure soft-delete is enabled on Azure storage account"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-38
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+Check: CKV2_AZURE_32: "Ensure private endpoint is configured to key vault"
+	FAILED for resource: azurerm_key_vault.hr
+	File: /keyvault.tf:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-32
+
+		1  | resource "azurerm_key_vault" "hr" {
+		2  |   name                = "kv-peoplecore-hr-001"
+		3  |   location            = azurerm_resource_group.hr.location
+		4  |   resource_group_name = azurerm_resource_group.hr.name
+		5  | 
+		6  |   tenant_id = "00000000-0000-0000-0000-000000000000"
+		7  |   sku_name  = "standard"
+		8  | 
+		9  |   public_network_access_enabled = true
+		10 |   purge_protection_enabled      = false
+		11 |   soft_delete_retention_days    = 7
+		12 |   rbac_authorization_enabled    = false
+		13 | 
+		14 |   network_acls {
+		15 |     default_action = "Allow"
+		16 |     bypass         = "AzureServices"
+		17 |   }
+		18 | 
+		19 |   tags = {
+		20 |     Company     = var.company_name
+		21 |     Environment = var.environment
+		22 |     DataClass   = "Confidential"
+		23 |   }
+		24 | }
+Check: CKV2_AZURE_1: "Ensure storage for critical data are encrypted with Customer Managed Key"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-storage-for-critical-data-are-encrypted-with-customer-managed-key
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+Check: CKV2_AZURE_33: "Ensure storage account is configured with private endpoint"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-33
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+Check: CKV2_AZURE_40: "Ensure storage account is not configured with Shared Key authorization"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-40
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+Check: CKV2_AZURE_47: "Ensure storage account is configured without blob anonymous access"
+	FAILED for resource: azurerm_storage_account.hr
+	File: /storage.tf:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-47
+
+		1  | resource "azurerm_storage_account" "hr" {
+		2  |   name                     = "stpeoplecorehr001"
+		3  |   resource_group_name      = azurerm_resource_group.hr.name
+		4  |   location                 = azurerm_resource_group.hr.location
+		5  |   account_tier             = "Standard"
+		6  |   account_replication_type = "LRS"
+		7  | 
+		8  |   public_network_access_enabled   = true
+		9  |   allow_nested_items_to_be_public = true
+		10 |   https_traffic_only_enabled      = false
+		11 |   min_tls_version                 = "TLS1_2"
+		12 | 
+		13 |   network_rules {
+		14 |     default_action = "Allow"
+		15 |     bypass         = ["AzureServices"]
+		16 |   }
+		17 | 
+		18 |   tags = {
+		19 |     Company     = var.company_name
+		20 |     Environment = var.environment
+		21 |     DataClass   = "Confidential"
+		22 |   }
+		23 | }
+

@@ -1,0 +1,6 @@
+asset_id,asset_name,resource_type,environment,criticality,internet_facing
+A001,hr-vm-01,Virtual Machine,Production,High,Yes
+A002,hr-storage-01,Storage Account,Production,Critical,Yes
+A003,hr-nsg-01,Network Security Group,Production,High,No
+A004,hr-keyvault-01,Key Vault,Production,Critical,No
+A005,hr-vnet-01,Virtual Network,Production,High,No

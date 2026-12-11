@@ -1,0 +1,38 @@
+tests/security.tftest.hcl... in progress
+  run "validate_storage_security"... pass
+
+Warning: Argument is deprecated
+
+  with azurerm_storage_account_customer_managed_key.hr,
+  on encryption.tf line 60, in resource "azurerm_storage_account_customer_managed_key" "hr":
+  60:   key_name                  = azurerm_key_vault_key.storage.name
+
+`key_name` has been deprecated in favour of `key_vault_key_id` and will be
+removed in v5.0 of the AzureRM provider
+
+  run "validate_key_vault_security"... pass
+
+Warning: Argument is deprecated
+
+  with azurerm_storage_account_customer_managed_key.hr,
+  on encryption.tf line 60, in resource "azurerm_storage_account_customer_managed_key" "hr":
+  60:   key_name                  = azurerm_key_vault_key.storage.name
+
+`key_name` has been deprecated in favour of `key_vault_key_id` and will be
+removed in v5.0 of the AzureRM provider
+
+  run "validate_policy_guardrails"... pass
+
+Warning: Argument is deprecated
+
+  with azurerm_storage_account_customer_managed_key.hr,
+  on encryption.tf line 60, in resource "azurerm_storage_account_customer_managed_key" "hr":
+  60:   key_name                  = azurerm_key_vault_key.storage.name
+
+`key_name` has been deprecated in favour of `key_vault_key_id` and will be
+removed in v5.0 of the AzureRM provider
+
+tests/security.tftest.hcl... tearing down
+tests/security.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.

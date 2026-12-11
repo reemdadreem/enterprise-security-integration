@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+
+# Sensitive configuration
+.env
+.env.*
+*.pem
+*.key
+
+# macOS
+.DS_Store
+
+# Additional Terraform exclusions
+*.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Local security scanner debug logs
+policy-parser-debug.txt
