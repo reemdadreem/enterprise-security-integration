@@ -16,7 +16,7 @@ and applications following corporate acquisitions.
 | Milestone | Status |
 |---|---|
 | CSE 101 - Cloud Security Engineering | Local lab complete |
-| CSE 201 - Vulnerability Management | Upcoming |
+| CSE 201 - Vulnerability Management | Completed (Local Assessment) |
 | CSE 301 - Container and Kubernetes Security | Upcoming |
 | CSE 401 - Application Security | Upcoming |
 
@@ -76,3 +76,57 @@ remain outstanding.
 ## Author
 
 Kareem Watts
+
+
+## CSE 201 - Vulnerability Management
+
+### PayBridge Solutions Assessment
+
+An inherited NGINX container image was assessed
+using Trivy and Python automation.
+
+A replacement image was evaluated and compared
+against the original vulnerability baseline.
+
+| Security Metric | Before | After |
+|---|---:|---:|
+| Total findings | 236 | 68 |
+| Critical findings | 21 | 1 |
+| High findings | 215 | 67 |
+| Unique CVEs | 146 | 29 |
+
+### Assessment Outcomes
+
+- 71.19% overall finding reduction
+- 95.24% critical finding reduction
+- 168 net reduction in detected findings
+- Automated CSV and JSON reporting
+- Emergency CVE applicability assessment
+- Residual risk documentation
+- Container image digest traceability
+
+### Tools
+
+- Trivy
+- Python
+- Docker Hub
+- Git and GitHub
+
+### Project Evidence
+
+[Final Vulnerability Report](02-vulnerability-management/vulnerability-reports/final-vulnerability-report.md)
+
+[Python Automation](automation/scripts/vulnerability_analysis.py)
+
+[Residual Risk Register](02-vulnerability-management/remediation/residual-risk-register.md)
+
+[Remediation Summary](02-vulnerability-management/vulnerability-reports/remediation-summary.json)
+
+[Emergency CVE Assessment](02-vulnerability-management/vulnerability-reports/emergency-cve-assessment.json)
+
+### Assessment Limitations
+
+Remote container image assessments were performed.
+Production deployment, application compatibility
+testing and runtime exploitability validation
+remain outstanding.
