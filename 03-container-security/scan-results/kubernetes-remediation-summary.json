@@ -1,0 +1,28 @@
+{
+  "baseline_failures": 18,
+  "hardened_failures": 0,
+  "net_reduction": 18,
+  "percentage_reduction": 100.0,
+  "original_ids_no_longer_reported": [
+    "KSV-0001",
+    "KSV-0003",
+    "KSV-0004",
+    "KSV-0011",
+    "KSV-0012",
+    "KSV-0014",
+    "KSV-0015",
+    "KSV-0016",
+    "KSV-0017",
+    "KSV-0018",
+    "KSV-0020",
+    "KSV-0021",
+    "KSV-0030",
+    "KSV-0104",
+    "KSV-0105",
+    "KSV-0106",
+    "KSV-0110",
+    "KSV-0118"
+  ],
+  "remaining_findings": [],
+  "assessment_type": "Static configuration assessment"
+}

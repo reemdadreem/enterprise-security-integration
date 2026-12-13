@@ -17,7 +17,7 @@ and applications following corporate acquisitions.
 |---|---|
 | CSE 101 - Cloud Security Engineering | Local lab complete |
 | CSE 201 - Vulnerability Management | Completed (Local Assessment) |
-| CSE 301 - Container and Kubernetes Security | Upcoming |
+| CSE 301 - Container and Kubernetes Security | Completed (Local Assessment) |
 | CSE 401 - Application Security | Upcoming |
 
 ## PeopleCore Security Assessment Results
@@ -130,3 +130,86 @@ Remote container image assessments were performed.
 Production deployment, application compatibility
 testing and runtime exploitability validation
 remain outstanding.
+
+## CSE 301 - Container and Kubernetes Security
+
+### Objective
+
+Assess and harden an inherited PayBridge payroll
+application container and Kubernetes configuration
+as part of a simulated post-acquisition integration.
+
+### Assessment Results
+
+| Metric | Baseline | Hardened |
+|---|---:|---:|
+| Vulnerability findings | 492 | 58 |
+| Critical findings | 5 | 0 |
+| High findings | 487 | 58 |
+| Unique CVEs | 273 | 17 |
+| OS packages | 469 | 87 |
+| Dockerfile failures | 2 | 0 |
+| Kubernetes configuration failures | 18 | 0 |
+| Reported image disk usage | 1.64 GB | 196 MB |
+
+### Validation Results
+
+- Vulnerability finding reduction: 88.21%.
+- Runtime configuration checks: 10/10 passed.
+- Functional regression tests: 3/3 passed.
+- Docker health status: healthy.
+- Non-root execution independently verified.
+- Effective and bounding capabilities: zero.
+- Read-only filesystem enforcement verified.
+- Three targeted CVEs no longer detected.
+- CycloneDX SBOM: 116 component entries.
+
+### Security Controls
+
+- Minimal base image and updated dependencies.
+- Dedicated non-root execution identity.
+- Capability and privilege escalation restrictions.
+- Read-only root filesystem.
+- Resource limits and health monitoring.
+- Kubernetes Restricted Pod Security configuration.
+- Service account token restrictions.
+- Kubernetes network segmentation.
+
+### Tools
+
+Docker, Trivy, Python, Kubernetes YAML,
+CycloneDX and Git.
+
+The reusable Python vulnerability analysis automation
+developed during CSE 201 was successfully reused
+for container vulnerability reporting.
+
+### Residual Risk
+
+58 high-severity findings remain open.
+
+- 11 findings with scanner-reported fixes.
+- 47 findings without scanner-reported fixes.
+
+Further applicability assessment, vendor validation
+and remediation are required.
+
+### Evidence
+
+- [Final Container Security Report](03-container-security/evidence/final-container-security-report.md)
+- [Residual Risk Register](03-container-security/remediation/residual-risk-register.md)
+- [Vulnerability Comparison](03-container-security/scan-results/remediation-summary.json)
+- [Kubernetes Comparison](03-container-security/scan-results/kubernetes-remediation-summary.json)
+- [Runtime Validation](03-container-security/evidence/runtime-validation.json)
+- [Software Bill of Materials](03-container-security/evidence/hardened-sbom.json)
+
+### Limitations
+
+Docker runtime controls were tested locally.
+
+Kubernetes manifests were assessed statically.
+No live AKS deployment, admission enforcement
+or network policy enforcement was tested.
+
+Residual vulnerabilities remain open and have
+not been formally accepted.

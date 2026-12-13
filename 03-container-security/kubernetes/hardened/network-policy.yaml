@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: payroll-network-restrictions
+  namespace: paybridge
+spec:
+  podSelector:
+    matchLabels:
+      app: paybridge-payroll
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: paybridge-frontend
+      ports:
+        - protocol: TCP
+          port: 8080
+  egress: []

@@ -1,0 +1,66 @@
+[
+    {
+        "Id": "sha256:257715aec3930d408821ab99c55195e9b290163c4a1f4cd537a16c1eb93c9684",
+        "RepoTags": [
+            "paybridge-payroll:baseline"
+        ],
+        "RepoDigests": [
+            "paybridge-payroll@sha256:257715aec3930d408821ab99c55195e9b290163c4a1f4cd537a16c1eb93c9684"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T05:15:12.244329856Z",
+        "Config": {
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D",
+                "PYTHON_VERSION=3.11.18",
+                "PYTHON_SHA256=9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290"
+            ],
+            "Cmd": [
+                "python",
+                "app.py"
+            ],
+            "WorkingDir": "/app",
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 1643099612,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:5a13ab4fd379b4a5b3e5e0b199e5ebc916896237a7b3775975b960743d34373d",
+                "sha256:659e96a3451280f2aaa6413e0719cbc261683886e44409b9c023244aa7785432",
+                "sha256:0cb57ba75d8944a94e4da61cfa72bef30f7f39526d228e0993ca575f9a4ac012",
+                "sha256:71500c3089da029460be38927461e46ac0d2da17bd077fa3b2c53984475a8d0d",
+                "sha256:7fd4caccaa974f3b7fc01fdb99f2caab1e9d36893158705c2bac0a461b7ee8f3",
+                "sha256:d7b4ce9886fcf346f1300b0fac181bf1ad95c5702fb60f965c738098daeeb58e",
+                "sha256:85c0565a7bcdf6b6c556ab8b6aa18f1cad38fd63ee6067d9ac6c0e84a305b360",
+                "sha256:90bed6f75f1fbfdf70e901ff93faf6a28b8521182497aa08e71e5cfc535e67d3",
+                "sha256:295af2b491f267b2f9a809ae3e052544a9a9690aef1bf7728c583cc9907f1595",
+                "sha256:a99dc3a1d06f474b14291cad126b2c9c5acf361389127cfb997fd87978911068",
+                "sha256:e2c5519a94cf74a39dbbf060dde96afcd31d9470fb2b5d30dc2ad4286ad07a55"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T05:15:13.07471793Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:257715aec3930d408821ab99c55195e9b290163c4a1f4cd537a16c1eb93c9684",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "qapqewf75gzzmi25g4i594u0l",
+                    "CreatedAt": "2026-12-13T05:15:13.419593097Z"
+                }
+            ]
+        }
+    }
+]

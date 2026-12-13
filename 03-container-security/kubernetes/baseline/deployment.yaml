@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paybridge-payroll
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: paybridge-payroll
+  template:
+    metadata:
+      labels:
+        app: paybridge-payroll
+    spec:
+      automountServiceAccountToken: true
+      containers:
+        - name: payroll
+          image: paybridge-payroll:baseline
+          ports:
+            - containerPort: 8080
+          securityContext:
+            runAsUser: 0
+            privileged: true
+            allowPrivilegeEscalation: true
+            readOnlyRootFilesystem: false

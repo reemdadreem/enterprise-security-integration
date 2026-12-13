@@ -1,0 +1,12 @@
+{
+  "Non-root configured": true,
+  "Privileged mode disabled": true,
+  "Read-only root filesystem": true,
+  "All capabilities dropped": true,
+  "No new privileges configured": true,
+  "Memory limit configured": true,
+  "CPU limit configured": true,
+  "Process limit configured": true,
+  "Temporary filesystem configured": true,
+  "Localhost-only port binding": true
+}

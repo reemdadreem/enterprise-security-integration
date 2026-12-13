@@ -1,0 +1,24 @@
+{
+    "before": {
+        "target": "paybridge-payroll:baseline",
+        "total": 492,
+        "critical": 5,
+        "high": 487,
+        "unique_cves": 273,
+        "digests": [
+            "paybridge-payroll@sha256:257715aec3930d408821ab99c55195e9b290163c4a1f4cd537a16c1eb93c9684"
+        ]
+    },
+    "after": {
+        "target": "paybridge-payroll:hardened",
+        "total": 58,
+        "critical": 0,
+        "high": 58,
+        "unique_cves": 17,
+        "digests": [
+            "paybridge-payroll@sha256:c3b3c1111840ecbc58485e10ff35f2fd59d7b249a1cf057ffc78fecfdfdfd4cd"
+        ]
+    },
+    "net_finding_reduction": 434,
+    "percentage_reduction": 88.21
+}
