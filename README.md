@@ -213,3 +213,69 @@ or network policy enforcement was tested.
 
 Residual vulnerabilities remain open and have
 not been formally accepted.
+
+<!-- FINAL-CAPSTONE-SCORECARD-START -->
+
+## Final Enterprise Security Capstone Results
+
+Completed: December 15, 2026
+
+### Comparative Assessment Scorecard
+
+| Security Discipline | Baseline | Hardened | Improvement |
+|---|---:|---:|---:|
+| Cloud infrastructure control pass rate | 37.9% | 97.6% | +59.7 percentage points |
+| Vulnerability management findings | 236 | 68 | 71.2% reduction |
+| Container vulnerability findings | 492 | 58 | 88.2% reduction |
+| Critical container findings | 5 | 0 | 100% reduction |
+| Kubernetes configuration findings | 18 | 0 | 100% reduction |
+| Application SAST findings | 2 | 0 | 100% reduction |
+| Application SCA findings | 5 | 2 | 60% reduction |
+| Application DAST alert groups | 3 | 0 | 100% reduction |
+
+### Application Security and DevSecOps
+
+- 10 of 10 regression checks passed.
+- 6 of 6 supplemental validation checks passed.
+- Automated release policy implemented in Python.
+- GitHub Actions evidence-gate workflow prepared.
+- Hardened release decision: BLOCK.
+- Two HIGH dependency findings remain open.
+
+### Application Security Evidence
+
+- [Application Security Source and Artifacts](04-application-security/)
+- [Final Application Security Report](04-application-security/evidence/final-application-security-report.md)
+- [Application Security Scorecard](04-application-security/evidence/appsec-final-scorecard.json)
+- [Residual Risk Register](04-application-security/remediation/residual-risk-register.md)
+- [Release Security Policy](04-application-security/security-rules/release-policy.json)
+- [Security Gate Evaluator](04-application-security/security-rules/security_gate.py)
+- [CI Integration Documentation](04-application-security/security-rules/CI-INTEGRATION.md)
+
+### Assessment Scope and Limitations
+
+This portfolio represents a synthetic enterprise
+post-acquisition security integration exercise.
+
+The project includes locally executed assessments,
+Docker runtime validation, static infrastructure
+and Kubernetes assessments, and Terraform mock tests.
+
+No production Azure environment or live Kubernetes
+cluster was deployed.
+
+Scanner findings represent the selected assessment
+scopes and are not necessarily unique vulnerabilities.
+
+Residual risks remain documented and open.
+
+The application release gate was verified locally.
+Hosted GitHub Actions execution remains unverified.
+
+The workflow evaluates existing evidence rather than
+generating fresh assessments for every build.
+
+Completion of the capstone does not constitute
+production release authorization.
+
+<!-- FINAL-CAPSTONE-SCORECARD-END -->

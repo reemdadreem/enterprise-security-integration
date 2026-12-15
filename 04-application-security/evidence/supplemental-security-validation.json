@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-15T06:19:46.086016+00:00",
+  "environment": "Synthetic PayBridge lab",
+  "total_tests": 6,
+  "passed": 6,
+  "results": [
+    {
+      "test_id": "SUP-T01",
+      "test": "Invalid credentials rejected",
+      "passed": true,
+      "observed": 401
+    },
+    {
+      "test_id": "SUP-T02",
+      "test": "SQL parameter binding verified in source",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "test_id": "SUP-T03",
+      "test": "Unmatched search returns empty result",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "body": []
+      }
+    },
+    {
+      "test_id": "SUP-T04",
+      "test": "Read-only application filesystem",
+      "passed": true,
+      "observed": {
+        "errno": 30,
+        "message": "Read-only file system"
+      }
+    },
+    {
+      "test_id": "SUP-T05",
+      "test": "Temporary storage functional",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "test_id": "SUP-T06",
+      "test": "Single registered security response handler",
+      "passed": true,
+      "observed": 1
+    }
+  ]
+}

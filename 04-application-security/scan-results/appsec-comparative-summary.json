@@ -1,0 +1,44 @@
+{
+  "sast": {
+    "baseline": 2,
+    "hardened": 0,
+    "net_reduction": 2,
+    "reduction_percent": 100.0
+  },
+  "sca": {
+    "baseline": 5,
+    "hardened": 2,
+    "net_reduction": 3,
+    "reduction_percent": 60.0
+  },
+  "sast_baseline_rules": {
+    "python.flask.security.injection.tainted-sql-string.tainted-sql-string": 1,
+    "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host": 1
+  },
+  "sast_hardened_rules": {},
+  "sca_original_findings_absent": [
+    [
+      "CVE-2023-25577",
+      "Werkzeug"
+    ],
+    [
+      "CVE-2023-30861",
+      "Flask"
+    ],
+    [
+      "CVE-2024-34069",
+      "Werkzeug"
+    ]
+  ],
+  "sca_persistent_findings": [
+    [
+      "CVE-2026-23949",
+      "jaraco.context"
+    ],
+    [
+      "CVE-2026-24049",
+      "wheel"
+    ]
+  ],
+  "sca_new_findings": []
+}

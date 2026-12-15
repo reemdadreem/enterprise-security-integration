@@ -1,0 +1,106 @@
+{
+  "environment": "Isolated synthetic PayBridge lab",
+  "target": "http://paybridge-appsec-hardened:8080",
+  "timestamp": "2026-12-15T06:05:33.552307+00:00",
+  "total_tests": 10,
+  "passed": 10,
+  "results": [
+    {
+      "test_id": "HARD-T01",
+      "test": "Application availability",
+      "category": "functional",
+      "passed": true,
+      "observed": 200
+    },
+    {
+      "test_id": "HARD-T02",
+      "test": "Application health",
+      "category": "functional",
+      "passed": true,
+      "observed": {
+        "status": "healthy"
+      }
+    },
+    {
+      "test_id": "HARD-T03",
+      "test": "Authenticated directory search",
+      "category": "functional",
+      "passed": true,
+      "observed": [
+        {
+          "department": "Engineering",
+          "id": 1,
+          "name": "Demo Employee One"
+        }
+      ]
+    },
+    {
+      "test_id": "HARD-T04",
+      "test": "Unauthenticated access denied",
+      "category": "security",
+      "passed": true,
+      "observed": 401
+    },
+    {
+      "test_id": "HARD-T05",
+      "test": "Authorized employee access",
+      "category": "functional",
+      "passed": true,
+      "observed": {
+        "department": "Engineering",
+        "id": 1,
+        "name": "Demo Employee One",
+        "salary": 95000
+      }
+    },
+    {
+      "test_id": "HARD-T06",
+      "test": "Employee ownership enforced",
+      "category": "security",
+      "passed": true,
+      "observed": 403
+    },
+    {
+      "test_id": "HARD-T07",
+      "test": "Search authentication enforced",
+      "category": "security",
+      "passed": true,
+      "observed": 401
+    },
+    {
+      "test_id": "HARD-T08",
+      "test": "Missing route handling",
+      "category": "functional",
+      "passed": true,
+      "observed": 404
+    },
+    {
+      "test_id": "HARD-T09",
+      "test": "Security headers across response types",
+      "category": "security",
+      "passed": true,
+      "observed": {
+        "responses_checked": 8,
+        "homepage_headers": {
+          "server": "gunicorn",
+          "date": "Tue, 15 Dec 2026 06:05:33 GMT",
+          "connection": "close",
+          "content-type": "application/json",
+          "content-length": "103",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "cache-control": "no-store"
+        }
+      }
+    },
+    {
+      "test_id": "HARD-T10",
+      "test": "Server version disclosure minimized",
+      "category": "security",
+      "passed": true,
+      "observed": "gunicorn"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+    {
+        "Id": "sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8",
+        "RepoTags": [
+            "semgrep/semgrep:latest"
+        ],
+        "RepoDigests": [
+            "semgrep/semgrep@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-02T23:10:13.423804349Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SEMGREP_IN_DOCKER=1",
+                "SEMGREP_USER_AGENT_APPEND=Docker",
+                "PYTHONIOENCODING=utf8",
+                "PYTHONUNBUFFERED=1",
+                "DOCKER_OTEL_RESOURCE_ATTRIBUTES=vcs.ref.head.name=release-1.188.0,vcs.ref.head.revision=21a62b9114c32ccbba485a2857fa160ae7ad8716,vcs.repository.url.full=github.com/semgrep/semgrep-proprietary,docker.base_image=alpine:3.23",
+                "DD_SERVICE=semgrep-core",
+                "TSAN_OPTIONS=exitcode=0 report_signal_unsafe=0"
+            ],
+            "Cmd": [
+                "semgrep",
+                "--help"
+            ],
+            "WorkingDir": "/src",
+            "Labels": {
+                "maintainer": "support@semgrep.com",
+                "org.opencontainers.image.revision": "21a62b9114c32ccbba485a2857fa160ae7ad8716",
+                "org.opencontainers.image.source": "https://github.com/semgrep/semgrep-proprietary"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 1625242704,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:7900194cf2429d4e860306cd85f7b1d04154ef522ab603ff058bd8221b0cee62",
+                "sha256:c15d23eae15e39283aa58bd59e3a855a734bb00fe1fe47b8e16f7409941c9a95",
+                "sha256:e1684bc7428c7e1ad0ddbd432c9257d4d0844fbc28aabe2374b4e23d65ae034a",
+                "sha256:6fa42a37a9a876d461eafd554e5b965f6fa355131357dd74dca394d9370ce233",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:8b4149559f86a2c99391d8675b0ac1331267d695c8d6f23089353c8bde2abc34",
+                "sha256:38acb8263a92c08bc78c5b3aca78c79a9fc8c74bdbcb455dcb48dd27a092078e",
+                "sha256:8cc1bce5ab2ab0bd2bf6ebcdbbe52549ca96970cae8fed8621b224401a6027fe",
+                "sha256:b52c212455e36deb0182d849119f0203cc657a68911495c6ded90cb5074649aa",
+                "sha256:ff1392c49d696c2b4838593f26e7d0d17f5c5e126830a49c4e4598b20ace561e",
+                "sha256:9b6a56764560b79ae6b2e101789c443ed55b1e8ddb5e978910d2f93a244bcef2",
+                "sha256:6126020da968d680a80b9d91a4984eeb88af68ea95c169c0e733b75444561f46",
+                "sha256:ffaa568c5a7a79b70702c9dbc24d2b86e5baccd3b62efacc92b80fae6beefcd0",
+                "sha256:5d2e658b0598f9e9e12010c31ea08c8447f6b423cab460e78ec18e78fcfc75b9",
+                "sha256:37e7a4d82c577c02f3ef50768b9e49443ebc2557e05acd0c5fad334adffefb29"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T17:41:33.149211429Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8",
+            "size": 1609
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/semgrep/semgrep"
+                }
+            ]
+        }
+    }
+]

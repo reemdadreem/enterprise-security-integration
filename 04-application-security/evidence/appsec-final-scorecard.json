@@ -1,0 +1,56 @@
+{
+  "project": "CSE 401",
+  "application": "PayBridge Payroll Portal",
+  "environment": "Synthetic security lab",
+  "generated_at": "2026-12-15T06:39:26.979107+00:00",
+  "sast": {
+    "baseline": 2,
+    "hardened": 0,
+    "net_reduction": 2,
+    "reduction_percent": 100.0
+  },
+  "sca": {
+    "baseline": 5,
+    "hardened": 2,
+    "net_reduction": 3,
+    "reduction_percent": 60.0
+  },
+  "dast": {
+    "baseline": 3,
+    "hardened": 0,
+    "reduction_percent": 100.0
+  },
+  "validation": {
+    "regression_passed": 10,
+    "regression_total": 10,
+    "supplemental_passed": 6,
+    "supplemental_total": 6,
+    "total_passed": 16,
+    "total_tests": 16
+  },
+  "residual_findings": [
+    {
+      "cve": "CVE-2026-23949",
+      "package": "jaraco.context",
+      "installed_version": "5.3.0",
+      "fixed_version": "6.1.0",
+      "severity": "HIGH",
+      "package_path": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA"
+    },
+    {
+      "cve": "CVE-2026-24049",
+      "package": "wheel",
+      "installed_version": "0.45.1",
+      "fixed_version": "0.46.2",
+      "severity": "HIGH",
+      "package_path": "usr/local/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.1.dist-info/METADATA"
+    }
+  ],
+  "release_gate": {
+    "decision": "BLOCK",
+    "passed_controls": 5,
+    "total_controls": 6
+  },
+  "hosted_ci_execution": "Pending verification",
+  "production_release": "Not authorized"
+}

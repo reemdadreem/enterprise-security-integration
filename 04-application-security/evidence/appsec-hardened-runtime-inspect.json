@@ -1,0 +1,242 @@
+[
+  {
+    "Id": "35b394f1dfcb86c053fb3b705535acb93cc067a59f78c66f29358c4fa64f7870",
+    "Created": "2026-12-15T06:03:05.292926489Z",
+    "Path": "gunicorn",
+    "Args": [
+      "--bind",
+      "0.0.0.0:8080",
+      "--workers",
+      "2",
+      "--worker-tmp-dir",
+      "/tmp",
+      "app:app"
+    ],
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 32321,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-15T06:03:05.345139102Z",
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "Health": {
+        "Status": "healthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-12-15T06:03:10.490219345Z",
+            "End": "2026-12-15T06:03:11.62550083Z",
+            "ExitCode": 0,
+            "Output": ""
+          }
+        ]
+      }
+    },
+    "Image": "sha256:08fda427586abe1445e886718491b98f535842946788df0d4a5535c0463bd60e",
+    "ResolvConfPath": "/var/lib/docker/containers/35b394f1dfcb86c053fb3b705535acb93cc067a59f78c66f29358c4fa64f7870/resolv.conf",
+    "HostnamePath": "/var/lib/docker/containers/35b394f1dfcb86c053fb3b705535acb93cc067a59f78c66f29358c4fa64f7870/hostname",
+    "HostsPath": "/var/lib/docker/containers/35b394f1dfcb86c053fb3b705535acb93cc067a59f78c66f29358c4fa64f7870/hosts",
+    "LogPath": "",
+    "Name": "/paybridge-appsec-hardened",
+    "RestartCount": 0,
+    "Driver": "overlayfs",
+    "Platform": "linux",
+    "MountLabel": "",
+    "ProcessLabel": "",
+    "AppArmorProfile": "",
+    "ExecIDs": null,
+    "HostConfig": {
+      "Binds": null,
+      "ContainerIDFile": "",
+      "LogConfig": {
+        "Type": "local",
+        "Config": {}
+      },
+      "NetworkMode": "paybridge-appsec-net",
+      "PortBindings": {},
+      "RestartPolicy": {
+        "Name": "no",
+        "MaximumRetryCount": 0
+      },
+      "AutoRemove": false,
+      "VolumeDriver": "",
+      "VolumesFrom": null,
+      "ConsoleSize": [
+        33,
+        150
+      ],
+      "CapAdd": null,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CgroupnsMode": "private",
+      "Dns": null,
+      "DnsOptions": [],
+      "DnsSearch": [],
+      "ExtraHosts": null,
+      "GroupAdd": null,
+      "IpcMode": "private",
+      "Cgroup": "",
+      "Links": null,
+      "OomScoreAdj": 0,
+      "PidMode": "",
+      "Privileged": false,
+      "PublishAllPorts": false,
+      "ReadonlyRootfs": true,
+      "SecurityOpt": [
+        "no-new-privileges:true"
+      ],
+      "Tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=64m"
+      },
+      "UTSMode": "",
+      "UsernsMode": "",
+      "ShmSize": 67108864,
+      "Runtime": "runc",
+      "Isolation": "",
+      "CpuShares": 0,
+      "Memory": 268435456,
+      "NanoCpus": 500000000,
+      "CgroupParent": "",
+      "BlkioWeight": 0,
+      "BlkioWeightDevice": [],
+      "BlkioDeviceReadBps": [],
+      "BlkioDeviceWriteBps": [],
+      "BlkioDeviceReadIOps": [],
+      "BlkioDeviceWriteIOps": [],
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpuRealtimePeriod": 0,
+      "CpuRealtimeRuntime": 0,
+      "CpusetCpus": "",
+      "CpusetMems": "",
+      "Devices": [],
+      "DeviceCgroupRules": null,
+      "DeviceRequests": null,
+      "MemoryReservation": 0,
+      "MemorySwap": 536870912,
+      "MemorySwappiness": null,
+      "OomKillDisable": null,
+      "PidsLimit": 100,
+      "Ulimits": null,
+      "CpuCount": 0,
+      "CpuPercent": 0,
+      "IOMaximumIOps": 0,
+      "IOMaximumBandwidth": 0,
+      "MaskedPaths": [
+        "/proc/acpi",
+        "/proc/asound",
+        "/proc/interrupts",
+        "/proc/kcore",
+        "/proc/keys",
+        "/proc/latency_stats",
+        "/proc/sched_debug",
+        "/proc/scsi",
+        "/proc/timer_list",
+        "/proc/timer_stats",
+        "/sys/devices/virtual/powercap",
+        "/sys/firmware"
+      ],
+      "ReadonlyPaths": [
+        "/proc/bus",
+        "/proc/fs",
+        "/proc/irq",
+        "/proc/sys",
+        "/proc/sysrq-trigger"
+      ]
+    },
+    "Storage": {
+      "RootFS": {
+        "Snapshot": {
+          "Name": "overlayfs"
+        }
+      }
+    },
+    "Mounts": [],
+    "Config": {
+      "Hostname": "35b394f1dfcb",
+      "Domainname": "",
+      "User": "10001:10001",
+      "AttachStdin": false,
+      "AttachStdout": false,
+      "AttachStderr": false,
+      "ExposedPorts": {
+        "8080/tcp": {}
+      },
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "REDACTED"
+      ],
+      "Cmd": [
+        "gunicorn",
+        "--bind",
+        "0.0.0.0:8080",
+        "--workers",
+        "2",
+        "--worker-tmp-dir",
+        "/tmp",
+        "app:app"
+      ],
+      "Healthcheck": {
+        "Test": [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)\""
+        ],
+        "Interval": 30000000000,
+        "Timeout": 5000000000,
+        "StartPeriod": 10000000000,
+        "Retries": 3
+      },
+      "Image": "paybridge-appsec:hardened",
+      "Volumes": null,
+      "WorkingDir": "/app",
+      "Entrypoint": null,
+      "Labels": {}
+    },
+    "NetworkSettings": {
+      "SandboxID": "dd11cf5a6c80e6c836a177299bac8d76d6f5d69becc5db3186a1aae34c7dbf2b",
+      "SandboxKey": "/var/run/docker/netns/dd11cf5a6c80",
+      "Ports": {
+        "8080/tcp": null
+      },
+      "Networks": {
+        "paybridge-appsec-net": {
+          "IPAMConfig": null,
+          "Links": null,
+          "Aliases": null,
+          "DriverOpts": null,
+          "GwPriority": 0,
+          "NetworkID": "813db2737186087f23ada4a1cf275c406e7d00d492814940ad4b6070d8d36eb3",
+          "EndpointID": "0b644dad455c5a8730defb4ed26d419e7fa673de544d96e7f632be8324007932",
+          "Gateway": "",
+          "IPAddress": "172.18.0.3",
+          "MacAddress": "6a:7a:a0:d4:83:45",
+          "IPPrefixLen": 16,
+          "IPv6Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "DNSNames": [
+            "paybridge-appsec-hardened",
+            "35b394f1dfcb"
+          ]
+        }
+      }
+    },
+    "ImageManifestDescriptor": {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:5395a652c145109668e0801cad7d282b7f5bfd80c90621f6c4685a98f31ecdb3",
+      "size": 2000,
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    }
+  }
+]

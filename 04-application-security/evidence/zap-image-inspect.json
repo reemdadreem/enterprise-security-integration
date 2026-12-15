@@ -1,0 +1,89 @@
+[
+    {
+        "Id": "sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+        "RepoTags": [
+            "ghcr.io/zaproxy/zaproxy:stable"
+        ],
+        "RepoDigests": [
+            "ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-29T16:25:32.838029769Z",
+        "Config": {
+            "User": "zap",
+            "Env": [
+                "PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:/zap/:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64",
+                "ZAP_PATH=/zap/zap.sh",
+                "ZAP_PORT=8080",
+                "IS_CONTAINERIZED=true",
+                "HOME=/home/zap/",
+                "LC_ALL=C.UTF-8",
+                "LANG=C.UTF-8"
+            ],
+            "Cmd": [
+                "bash"
+            ],
+            "WorkingDir": "/zap",
+            "Labels": {
+                "maintainer": "psiinon@gmail.com",
+                "run.crashoverride.author": "thc202 <thc202@gmail.com>",
+                "run.crashoverride.branch": "main",
+                "run.crashoverride.commit-id": "57cff6151cfbb84718dee66139fd7c6bccfa1ba6",
+                "run.crashoverride.committer": "GitHub <noreply@github.com>",
+                "run.crashoverride.date-authored": "2026-11-27T15:23:51.000+00:00",
+                "run.crashoverride.date-committed": "2026-11-27T15:23:51.000+00:00",
+                "run.crashoverride.origin-uri": "https://github.com/zaproxy/zaproxy"
+            },
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "curl --silent --output /dev/null --fail http://localhost:$ZAP_PORT/ || exit 1"
+                ]
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 3486299248,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+                "sha256:ffcdf81c1176d1a7385972974314b73f6967c27c106e60239540b1873095a1c3",
+                "sha256:6236286c5b71f004fb5a8513af00749bb9b4b64afaec8a45afe03db3ac94190b",
+                "sha256:00fd0d441a4962a2c14022cf462a75625a14137b79e61cb6ca1920b9ed7838df",
+                "sha256:e7967f82d7c996679fca4717a956a62033b81d1b1f9a3469ebfff6fdb76ec4ce",
+                "sha256:442c8cec948d62aefbce50f4057d196f32a1e8d4e1a7d25c95df77e670da9a63",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:4d29c4d1e3508bc690b6d1990fba2ee2999498f6041bcd62c8fd73bb0270b20e",
+                "sha256:2548f0f7cbc983331962bce7f013d942b2949f5fca2c0fad83b9ada31445f0d1",
+                "sha256:73feaa5007ea3bb65f30e0622507f89183327b3eb9c46cc2be5d89db9d5e4448",
+                "sha256:155a0d03efc1ef4d90b9dc38548bb6713815eb5802066291f3a814b8dce8b415",
+                "sha256:b2f13d167b12d327d195b79b6141e26985fe872cf8b6cac15daf1a6d57188986",
+                "sha256:9455b23ede72ebf763ec8467a2bf547b5f6180aea3786af924a44e4ae4289748",
+                "sha256:1ee8bbd283240f54516a44abbfa8ee02a8f16fce0f3f81de85b6618206dc6d51",
+                "sha256:b6e09ee65fd74125c4c9085b0acf10bae1fc75803fadd7e807df7573ddb8f372",
+                "sha256:8c12f05989a63fc8899df7205e6c0c753fb0ca42e9dfbbacd58268b3107446ea",
+                "sha256:c698ba5dcea390c348dd6ead0e892627d5a447918e4788386059cc2a74414f60",
+                "sha256:fc1f8dbb52f4d95cc2412ce9869a5732177bd969014f5f8c2e8377a3d8df546b",
+                "sha256:f9d58c0bb121f8b5e524e116cfbe333a060fc84dfc02606f95d752a76d0dbbdc",
+                "sha256:4257e4e3ee460b8e6b0e44423a5c2844920e41536bb586881d9507ddf0c5971e"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-15T04:52:32.198318466Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+            "size": 925
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "ghcr.io/zaproxy/zaproxy"
+                }
+            ]
+        }
+    }
+]

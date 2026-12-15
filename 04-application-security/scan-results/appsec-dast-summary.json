@@ -1,0 +1,13 @@
+{
+  "assessment": "ZAP passive baseline scan",
+  "baseline_alert_groups": 3,
+  "hardened_alert_groups": 0,
+  "reduction_percent": 100.0,
+  "original_alerts_absent": [
+    "X-Content-Type-Options Header Missing",
+    "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "Content Security Policy (CSP) Header Not Set"
+  ],
+  "persistent_alerts": [],
+  "new_alerts": []
+}

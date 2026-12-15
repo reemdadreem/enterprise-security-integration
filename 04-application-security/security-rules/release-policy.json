@@ -1,0 +1,11 @@
+{
+  "policy_name": "PayBridge Application Security Release Gate",
+  "version": "1.0",
+  "thresholds": {
+    "sast_findings": 0,
+    "sca_critical": 0,
+    "sca_high": 0,
+    "dast_alert_groups": 0
+  },
+  "require_all_validation_tests": true
+}

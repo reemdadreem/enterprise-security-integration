@@ -1,0 +1,7 @@
+
+04-application-security/evidence/appsec-source-remediation.diff whitespace=-blank-at-eol
+04-application-security/hardened/app.py whitespace=-blank-at-eof
+04-application-security/scan-results/zap-baseline.html whitespace=-blank-at-eol,-blank-at-eof
+04-application-security/scan-results/zap-hardened.html whitespace=-blank-at-eol,-blank-at-eof
+04-application-security/scan-results/zap-baseline.json whitespace=-blank-at-eol
+04-application-security/scan-results/zap-hardened.json whitespace=-blank-at-eol

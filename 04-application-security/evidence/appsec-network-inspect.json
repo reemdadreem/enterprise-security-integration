@@ -1,0 +1,52 @@
+[
+    {
+        "Name": "paybridge-appsec-net",
+        "Id": "813db2737186087f23ada4a1cf275c406e7d00d492814940ad4b6070d8d36eb3",
+        "Created": "2026-12-15T04:52:48.981922412Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {},
+        "Containers": {
+            "f09b876d1bd2819137a93946270c5b6aabeca37d10ba70e39d7f9a9f5a86f89b": {
+                "Name": "paybridge-appsec-baseline",
+                "EndpointID": "48ae957cd2970462bfee42144094b045c29e87cd863822517b266d1fb63ab9d6",
+                "MacAddress": "82:a4:6a:00:00:98",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 65532
+                    }
+                }
+            }
+        }
+    }
+]

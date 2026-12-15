@@ -1,0 +1,196 @@
+{
+  "environment": "Isolated synthetic PayBridge lab",
+  "target": "http://paybridge-appsec-baseline:8080",
+  "timestamp": "2026-12-15T05:34:31.804662+00:00",
+  "total_tests": 9,
+  "confirmed_observations": 9,
+  "results": [
+    {
+      "test_id": "APP-T01",
+      "test": "Application availability",
+      "category": "functional",
+      "confirmed": true,
+      "observed": {
+        "status": 200,
+        "headers": {
+          "server": "Werkzeug/2.2.2 Python/3.11.18",
+          "date": "Tue, 15 Dec 2026 05:34:31 GMT",
+          "content-type": "application/json",
+          "content-length": "103",
+          "connection": "close"
+        },
+        "body": {
+          "application": "PayBridge Payroll Portal",
+          "environment": "Application Security Lab",
+          "status": "running"
+        }
+      }
+    },
+    {
+      "test_id": "APP-T02",
+      "test": "Application health",
+      "category": "functional",
+      "confirmed": true,
+      "observed": {
+        "status": 200,
+        "headers": {
+          "server": "Werkzeug/2.2.2 Python/3.11.18",
+          "date": "Tue, 15 Dec 2026 05:34:31 GMT",
+          "content-type": "application/json",
+          "content-length": "21",
+          "connection": "close"
+        },
+        "body": {
+          "status": "healthy"
+        }
+      }
+    },
+    {
+      "test_id": "APP-T03",
+      "test": "Legitimate department search",
+      "category": "functional",
+      "confirmed": true,
+      "observed": {
+        "status": 200,
+        "headers": {
+          "server": "Werkzeug/2.2.2 Python/3.11.18",
+          "date": "Tue, 15 Dec 2026 05:34:31 GMT",
+          "content-type": "application/json",
+          "content-length": "65",
+          "connection": "close"
+        },
+        "body": [
+          {
+            "department": "Engineering",
+            "id": 1,
+            "name": "Demo Employee One"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "APP-T04",
+      "test": "SQL injection validation",
+      "category": "security weakness",
+      "confirmed": true,
+      "observed": {
+        "status": 200,
+        "headers": {
+          "server": "Werkzeug/2.2.2 Python/3.11.18",
+          "date": "Tue, 15 Dec 2026 05:34:31 GMT",
+          "content-type": "application/json",
+          "content-length": "188",
+          "connection": "close"
+        },
+        "body": [
+          {
+            "department": "Engineering",
+            "id": 1,
+            "name": "Demo Employee One"
+          },
+          {
+            "department": "Finance",
+            "id": 2,
+            "name": "Demo Employee Two"
+          },
+          {
+            "department": "Operations",
+            "id": 3,
+            "name": "Demo Employee Three"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "APP-T05",
+      "test": "Unauthenticated employee record access",
+      "category": "security weakness",
+      "confirmed": true,
+      "observed": {
+        "status": 200,
+        "headers": {
+          "server": "Werkzeug/2.2.2 Python/3.11.18",
+          "date": "Tue, 15 Dec 2026 05:34:31 GMT",
+          "content-type": "application/json",
+          "content-length": "78",
+          "connection": "close"
+        },
+        "body": {
+          "department": "Engineering",
+          "id": 1,
+          "name": "Demo Employee One",
+          "salary": 95000
+        }
+      }
+    },
+    {
+      "test_id": "APP-T06",
+      "test": "Unauthenticated access to another employee record",
+      "category": "security weakness",
+      "confirmed": true,
+      "observed": {
+        "status": 200,
+        "headers": {
+          "server": "Werkzeug/2.2.2 Python/3.11.18",
+          "date": "Tue, 15 Dec 2026 05:34:31 GMT",
+          "content-type": "application/json",
+          "content-length": "74",
+          "connection": "close"
+        },
+        "body": {
+          "department": "Finance",
+          "id": 2,
+          "name": "Demo Employee Two",
+          "salary": 85000
+        }
+      }
+    },
+    {
+      "test_id": "APP-T07",
+      "test": "Nonexistent employee handling",
+      "category": "functional",
+      "confirmed": true,
+      "observed": {
+        "status": 404,
+        "headers": {
+          "server": "Werkzeug/2.2.2 Python/3.11.18",
+          "date": "Tue, 15 Dec 2026 05:34:31 GMT",
+          "content-type": "application/json",
+          "content-length": "29",
+          "connection": "close"
+        },
+        "body": {
+          "error": "Record not found"
+        }
+      }
+    },
+    {
+      "test_id": "APP-T08",
+      "test": "Missing security response headers",
+      "category": "security weakness",
+      "confirmed": true,
+      "observed": {
+        "missing_headers": [
+          "content-security-policy",
+          "x-content-type-options"
+        ],
+        "response_headers": {
+          "server": "Werkzeug/2.2.2 Python/3.11.18",
+          "date": "Tue, 15 Dec 2026 05:34:31 GMT",
+          "content-type": "application/json",
+          "content-length": "103",
+          "connection": "close"
+        }
+      }
+    },
+    {
+      "test_id": "APP-T09",
+      "test": "Server version information disclosure",
+      "category": "security weakness",
+      "confirmed": true,
+      "observed": {
+        "server_header": "Werkzeug/2.2.2 Python/3.11.18"
+      }
+    }
+  ]
+}

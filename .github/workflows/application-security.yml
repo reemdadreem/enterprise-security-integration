@@ -1,0 +1,64 @@
+name: Application Security Evidence Gate
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches:
+      - main
+    paths:
+      - '04-application-security/**'
+      - '.github/workflows/application-security.yml'
+
+  pull_request:
+    paths:
+      - '04-application-security/**'
+      - '.github/workflows/application-security.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  application-security:
+    name: Evaluate application security evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    defaults:
+      run:
+        working-directory: 04-application-security
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate security gate source
+        run: |
+          python -m py_compile \
+            security-rules/security_gate.py
+
+          python -m json.tool \
+            security-rules/release-policy.json \
+            > /dev/null
+
+      - name: Evaluate hardened application
+        run: |
+          python security-rules/security_gate.py \
+            --profile hardened
+
+      - name: Preserve security gate decision
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: application-security-gate
+          path: |
+            04-application-security/evidence/security-gate-hardened.json
+          if-no-files-found: error
+          retention-days: 14

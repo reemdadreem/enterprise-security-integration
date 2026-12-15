@@ -1,0 +1,47 @@
+{
+  "policy": "PayBridge Application Security Release Gate",
+  "policy_version": "1.0",
+  "profile": "hardened",
+  "timestamp": "2026-12-15T06:30:44.582273+00:00",
+  "decision": "BLOCK",
+  "total_controls": 6,
+  "passed_controls": 5,
+  "checks": [
+    {
+      "control": "SAST findings",
+      "observed": 0,
+      "maximum_allowed": 0,
+      "passed": true
+    },
+    {
+      "control": "SCA CRITICAL",
+      "observed": 0,
+      "maximum_allowed": 0,
+      "passed": true
+    },
+    {
+      "control": "SCA HIGH",
+      "observed": 2,
+      "maximum_allowed": 0,
+      "passed": false
+    },
+    {
+      "control": "DAST alert groups",
+      "observed": 0,
+      "maximum_allowed": 0,
+      "passed": true
+    },
+    {
+      "control": "hardened-security-validation",
+      "observed": 0,
+      "maximum_allowed": 0,
+      "passed": true
+    },
+    {
+      "control": "supplemental-security-validation",
+      "observed": 0,
+      "maximum_allowed": 0,
+      "passed": true
+    }
+  ]
+}

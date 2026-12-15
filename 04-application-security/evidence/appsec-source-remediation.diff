@@ -1,0 +1,120 @@
+--- baseline/app.py	2026-12-14 11:12:22
++++ hardened/app.py	2026-12-15 00:48:30
+@@ -1,8 +1,35 @@
++import os
++import hmac
+ from flask import Flask, jsonify, request
+ import sqlite3
+ 
+ app = Flask(__name__)
+ 
++
++def authenticated_employee():
++    authorization = request.headers.get(
++        "Authorization", ""
++    )
++
++    scheme, _, token = authorization.partition(" ")
++
++    if scheme.lower() != "bearer" or not token:
++        return None
++
++    for employee_id in (1, 2, 3):
++        expected = os.environ.get(
++            f"EMPLOYEE_{employee_id}_TOKEN", ""
++        )
++
++        if expected and hmac.compare_digest(
++            token.encode("utf-8"),
++            expected.encode("utf-8")
++        ):
++            return employee_id
++
++    return None
++
++
+ def initialize_database():
+     connection = sqlite3.connect(":memory:")
+     connection.row_factory = sqlite3.Row
+@@ -44,12 +71,22 @@
+ 
+ 
+ 
+-# Synthetic demonstration value only.
+-app.config["SECRET_KEY"] = "paybridge-demo-not-a-real-secret"
+ 
+ 
+ @app.route("/employees/<int:employee_id>")
+ def employee_record(employee_id):
++    identity = authenticated_employee()
++
++    if identity is None:
++        return jsonify({
++            "error": "Authentication required"
++        }), 401, {"WWW-Authenticate": "Bearer"}
++
++    if identity != employee_id:
++        return jsonify({
++            "error": "Access forbidden"
++        }), 403
++
+     connection = initialize_database()
+ 
+     try:
+@@ -68,27 +105,46 @@
+ 
+ @app.route("/search")
+ def search_employees():
++    identity = authenticated_employee()
++
++    if identity is None:
++        return jsonify({
++            "error": "Authentication required"
++        }), 401, {"WWW-Authenticate": "Bearer"}
++
+     department = request.args.get("department", "")
+     connection = initialize_database()
+ 
+     try:
+-        query = (
++        records = connection.execute(
+             "SELECT id, name, department FROM employees "
+-            "WHERE department = '" + department + "'"
+-        )
++            "WHERE department = ?",
++            (department,)
++        ).fetchall()
+ 
+-        records = connection.execute(query).fetchall()
+-
+         return jsonify([dict(record) for record in records])
++
+     except sqlite3.Error:
+         return jsonify({"error": "Database query failed"}), 400
++
+     finally:
+         connection.close()
+ 
+ 
+-if __name__ == "__main__":
+-    app.run(
+-        host="0.0.0.0",
+-        port=8080,
+-        debug=False
++
++
++@app.after_request
++def apply_security_headers(response):
++    response.headers["Content-Security-Policy"] = (
++        "default-src 'none'; "
++        "frame-ancestors 'none'; "
++        "base-uri 'none'; "
++        "form-action 'none'"
+     )
++    response.headers["X-Content-Type-Options"] = "nosniff"
++    response.headers["X-Frame-Options"] = "DENY"
++    response.headers["Referrer-Policy"] = "no-referrer"
++    response.headers["Cache-Control"] = "no-store"
++    return response
++
++
